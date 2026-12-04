@@ -46,6 +46,12 @@ describe('slugify', () => {
     t.equal(slugify('foo bar baz', {replacement: '_'}), 'foo_bar_baz')
   })
 
+  it('treats dollar sequences in replacement strings literally', () => {
+    for (const replacement of ['$&', '$$', "$'"]) {
+      t.equal(slugify('a b c', {replacement}), ['a', 'b', 'c'].join(replacement))
+    }
+  })
+
   it('options.replacement - empty string', () => {
     t.equal(slugify('foo bar baz', {replacement: ''}), 'foobarbaz')
   })
